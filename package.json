@@ -1,7 +1,7 @@
 {
-  "name": "perfectionism-breakthrough",
+  "name": "imperfectionism-practice",
   "version": "1.0.0",
-  "description": "完美主义突破系统 - 帮助用户克服完美主义的心理应用",
+  "description": "不完美主义修炼系统 - 帮助用户克服完美主义的心理应用",
   "private": true,
   "engines": {
     "node": ">=18.0.0",

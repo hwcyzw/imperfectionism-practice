@@ -446,7 +446,7 @@ export default function Home() {
       <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center">
         <div className="text-center">
           <Sparkles className="w-12 h-12 text-indigo-500 mx-auto mb-4 animate-pulse" />
-          <p className="text-gray-600">正在加载完美主义突破系统...</p>
+          <p className="text-gray-600">正在加载不完美主义修炼系统...</p>
         </div>
       </div>
     )
@@ -461,7 +461,7 @@ export default function Home() {
               <Sparkles className="w-8 h-8 text-white" />
             </div>
             <CardTitle className="text-2xl bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              完美主义突破系统
+              不完美主义修炼系统
             </CardTitle>
             <CardDescription>
               开始你的"完成先于完美"之旅
@@ -504,7 +504,7 @@ export default function Home() {
               <Sparkles className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
-              完美主义类型测试
+              不完美主义类型测试
             </h1>
             <p className="text-gray-600">
               了解你的完美主义倾向，获得个性化的突破建议
@@ -528,7 +528,7 @@ export default function Home() {
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                完美主义突破系统
+                不完美主义修炼系统
               </h1>
             </div>
             
