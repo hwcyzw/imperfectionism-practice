@@ -29,6 +29,7 @@ import {
 import { userApi, practiceApi, practiceLogApi, interventionApi, reflectionApi, seedApi } from '@/lib/api'
 import PowerPoseTimer from '@/components/tools/PowerPoseTimer'
 import ActionTimer from '@/components/tools/ActionTimer'
+import ImperfectionExercises from '@/components/tools/ImperfectionExercises'
 import PerfectionismTest from '@/components/assessment/PerfectionismTest'
 import EnhancedReflection from '@/components/reflection/EnhancedReflection'
 
@@ -64,7 +65,7 @@ export default function Home() {
   const [showReflectionDialog, setShowReflectionDialog] = useState(false)
   const [reflectionContent, setReflectionContent] = useState('')
   const [completedPracticeId, setCompletedPracticeId] = useState('')
-  const [selectedTool, setSelectedTool] = useState<'powerpose' | 'actiontimer' | null>(null)
+  const [selectedTool, setSelectedTool] = useState<'powerpose' | 'actiontimer' | 'exercises' | null>(null)
   const [showTest, setShowTest] = useState(false)
   const [testResult, setTestResult] = useState<any>(null)
   const [showDeepIntervention, setShowDeepIntervention] = useState(false)
@@ -855,7 +856,7 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 {selectedTool === null ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer" onClick={() => setSelectedTool('powerpose')}>
                       <CardContent className="p-6 text-center">
                         <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -877,12 +878,24 @@ export default function Home() {
                         <Button variant="outline" className="w-full">启动计时器</Button>
                       </CardContent>
                     </Card>
+
+                    <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer" onClick={() => setSelectedTool('exercises')}>
+                      <CardContent className="p-6 text-center">
+                        <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                          <Brain className="w-6 h-6 text-purple-500" />
+                        </div>
+                        <h3 className="font-semibold text-gray-800 mb-2">不完美实践练习</h3>
+                        <p className="text-sm text-gray-600 mb-4">8种系统化练习，战胜完美主义</p>
+                        <Button variant="outline" className="w-full">开始练习</Button>
+                      </CardContent>
+                    </Card>
                   </div>
                 ) : (
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <h3 className="text-lg font-semibold text-gray-800">
-                        {selectedTool === 'powerpose' ? '自信姿势训练' : '行动计时器'}
+                        {selectedTool === 'powerpose' ? '自信姿势训练' : 
+                         selectedTool === 'actiontimer' ? '行动计时器' : '不完美实践练习'}
                       </h3>
                       <Button 
                         variant="outline" 
@@ -892,7 +905,9 @@ export default function Home() {
                       </Button>
                     </div>
                     
-                    {selectedTool === 'powerpose' ? <PowerPoseTimer /> : <ActionTimer />}
+                    {selectedTool === 'powerpose' ? <PowerPoseTimer /> : 
+                     selectedTool === 'actiontimer' ? <ActionTimer /> : 
+                     <ImperfectionExercises />}
                   </div>
                 )}
               </CardContent>
