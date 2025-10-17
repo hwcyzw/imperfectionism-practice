@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String   @id @default(cuid())
+  email                String   @unique
+  name                 String?
+  perfectionismTypes   String   @default("") // 存储完美主义类型测试结果，用逗号分隔
+  totalEnergy          Int      @default(0) // 总能量值
+  level                String   @default("萌芽级") // 等级
+  badges               String   @default("") // 徽章，用逗号分隔
+  currentStreak        Int      @default(0) // 连续完成天数
+  lastActiveDate       DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  
+  // 关联记录
+  practiceLogs         UserPracticeLog[]
+  interventionLogs     InterventionLog[]
+  reflections          ReflectionEntry[]
+}
+
+model Practice {
+  id            String   @id @default(cuid())
+  title         String
+  description   String
+  category      String   // 社交、工作、日常
+  difficulty    String   // 初级、中级、高级
+  rewardPoints  Int      // 奖励积分
+  instructions  String?  // 具体指导
+  createdAt     DateTime @default(now())
+  
+  // 关联记录
+  userLogs      UserPracticeLog[]
+}
+
+model UserPracticeLog {
+  id            String   @id @default(cuid())
+  userId        String
+  practiceId    String
+  completedAt   DateTime @default(now())
+  reflection    String?  // 用户填写的反思
+  pointsEarned  Int
+  difficulty    String   // 练习难度
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  practice      Practice @relation(fields: [practiceId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, practiceId, completedAt])
+}
+
+model InterventionLog {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String   // 纠结类型：认同需求、行动顾虑等
+  action      String   // 采取的行动：做了/放弃
+  description String?  // 具体描述
+  createdAt   DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ReflectionEntry {
+  id          String   @id @default(cuid())
+  userId      String
+  content     String
+  tags        String   @default("") // 标签，用逗号分隔
+  mood        String?  // 当时的心情
+  createdAt   DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

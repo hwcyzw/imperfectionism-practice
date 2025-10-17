@@ -1,0 +1,20 @@
+{
+  "path": "c:\\Users\\Administrator\\Desktop\\buwanmei-1.2",
+  "desc": "Next.js 应用（自定义 server.ts + Socket.IO）。增强 npm 网络鲁棒性（npmmirror 源与重试/超时配置），远端安装依赖并构建，生产模式运行。",
+  "id": "0769ae6bdb3f4c969a8e5935f9e197eb",
+  "data": {
+    "spaceKey": "0769ae6bdb3f4c969a8e5935f9e197eb",
+    "connections": {
+      "webIDE": "https://0769ae6bdb3f4c969a8e5935f9e197eb.ap-singapore.cloudstudio.club",
+      "preview": "",
+      "api": "https://0769ae6bdb3f4c969a8e5935f9e197eb--api.ap-singapore.cloudstudio.club",
+      "pty": "https://0769ae6bdb3f4c969a8e5935f9e197eb--pty.ap-singapore.cloudstudio.club"
+    }
+  },
+  "config": {
+    "api": "https://0769ae6bdb3f4c969a8e5935f9e197eb--api.ap-singapore.cloudstudio.club",
+    "pty": "https://0769ae6bdb3f4c969a8e5935f9e197eb--pty.ap-singapore.cloudstudio.club",
+    "region": "ap-shanghai",
+    "spaceKey": "0769ae6bdb3f4c969a8e5935f9e197eb"
+  }
+}
